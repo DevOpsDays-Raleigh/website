@@ -9,6 +9,10 @@
       <a href="/speakers/">Speakers</a>
       <a href="/sponsors/">Sponsors</a>
       <a href="/organizers/">Organizers</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span class="theme-icon theme-icon-sun">{{ partial "icon.html" (dict "name" "sun" "size" 18) }}</span>
+        <span class="theme-icon theme-icon-moon">{{ partial "icon.html" (dict "name" "moon" "size" 18) }}</span>
+      </button>
       <a href="{{ site.Params.registrationURL }}" class="btn btn-primary" rel="noopener">Register</a>
     </div>
   </div>
