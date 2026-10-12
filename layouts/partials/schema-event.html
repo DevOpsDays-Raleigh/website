@@ -1,0 +1,38 @@
+{{- $p := site.Params -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ site.Title }},
+  "description": {{ $p.description }},
+  "startDate": "{{ $p.startDate }}",
+  "endDate": "{{ $p.endDate }}",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "image": "{{ printf "%s%s" site.BaseURL $p.ogImage | replaceRE `([^:])/{2,}` `${1}/` }}",
+  "url": {{ site.BaseURL }},
+  "location": {
+    "@type": "Place",
+    "name": {{ $p.venueName }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1101 Gorman Street",
+      "addressLocality": {{ $p.venueCity }},
+      "addressRegion": {{ $p.venueRegion }},
+      "postalCode": {{ $p.venuePostalCode }},
+      "addressCountry": {{ $p.venueCountry }}
+    }
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ $p.registrationURL }},
+    "availability": "https://schema.org/InStock",
+    "validFrom": "2026-08-17T08:00:00-04:00"
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "DevOpsDays Raleigh",
+    "url": {{ site.BaseURL }}
+  }
+}
+</script>

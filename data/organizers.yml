@@ -1,0 +1,48 @@
+# Raleigh 2027 organizing team.
+# Source of truth: this file. Keep in sync with devopsdays.org/events/2027-raleigh/.
+# Fields: name (required), image (optional), role (optional), linkedin, twitter, github, website.
+
+organizers:
+  - name: Chris Knotts
+    image: chris-knotts.jpg
+    linkedin: https://www.linkedin.com/in/chris-knotts/
+  - name: Nirmal Mehta
+    image: nirmal-mehta.jpg
+    linkedin: https://www.linkedin.com/in/nirmalkmehta
+    twitter: normalfaults
+    github: normalfaults
+    website: https://nirmal.io
+  - name: Katie Cothran
+    image: katie-cothran.jpg
+    linkedin: https://www.linkedin.com/in/kathleencothran/
+    twitter: k_cothran
+  - name: Michael Roberts
+    image: michael-roberts.jpg
+    linkedin: https://www.linkedin.com/in/michael-roberts-5a72032/
+    twitter: MichaelRoberts0
+    website: https://www.spkaa.com
+  - name: Shane Kirk
+    image: shane-kirk.jpg
+    linkedin: https://www.linkedin.com/in/shanek1rk/
+    github: shanedroid
+    website: https://www.shanekirk.me/
+  - name: Jeremy Neff
+    image: jeremy-neff.jpg
+    linkedin: https://www.linkedin.com/in/jeremy-r-neff/
+    github: JRN00
+  - name: Felipe Fernandez
+    image: felipe-fernandez.jpg
+    linkedin: https://www.linkedin.com/in/felipe-fernandes-21901b5a/
+  - name: Andrew McKinnon
+    image: andrew-mckinnon.jpg
+    linkedin: https://www.linkedin.com/in/andrew-mckinnon/
+    github: andrewmckinnon2
+  - name: Shawn Taylor
+    image: shawn-taylor.jpg
+    linkedin: https://www.linkedin.com/in/taylorshawn/
+  - name: Ketankumar Jani
+    image: ketan-jani.jpg
+    linkedin: https://www.linkedin.com/in/kpjani/
+  - name: Craig Cook
+    image: craig-cook.jpg
+    role: Emeritus

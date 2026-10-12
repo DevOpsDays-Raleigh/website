@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+
+<section class="page-head">
+  <div class="container">
+    <span class="section-eyebrow">Schedule</span>
+    <h1>{{ .Title }}</h1>
+    <p class="page-lede">{{ .Params.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <span class="section-eyebrow">Status</span>
+    <h2>Full schedule</h2>
+    <p>The final two-day agenda will appear here once talks are selected. CFP closes <strong>January 1, 2027</strong>.</p>
+    <p>Structured event data (talks, speakers, times) stays authoritative on <a href="{{ $p.upstreamEventURL }}" rel="noopener">devopsdays.org/events/2027-raleigh</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <span class="section-eyebrow">Reference</span>
+    <h2>What a day looks like</h2>
+    <p class="section-lede">The general shape of each day, carried forward from past Raleigh events. Specific talk slots are confirmed once the program is set.</p>
+
+    <div class="two-col">
+      <div class="day-card">
+        <div class="day-card-head">
+          {{ partial "icon.html" (dict "name" "calendar" "size" 22) }}
+          <h3>Day 1 · Tuesday, April 27</h3>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item"><time class="schedule-time">08:00</time><span class="schedule-event">Registration and breakfast</span></li>
+          <li class="schedule-item"><time class="schedule-time">08:30</time><span class="schedule-event">Opening remarks</span></li>
+          <li class="schedule-item"><time class="schedule-time">08:40–10:30</time><span class="schedule-event">Keynote talks and sponsor remarks</span></li>
+          <li class="schedule-item"><time class="schedule-time">10:30–11:00</time><span class="schedule-event">Open space topic assignment and first session</span></li>
+          <li class="schedule-item"><time class="schedule-time">11:10–12:10</time><span class="schedule-event">Keynote talks</span></li>
+          <li class="schedule-item"><time class="schedule-time">12:10</time><span class="schedule-event">Lunch</span></li>
+          <li class="schedule-item"><time class="schedule-time">13:10–14:00</time><span class="schedule-event">Ignites and ignite karaoke</span></li>
+          <li class="schedule-item"><time class="schedule-time">14:00–14:30</time><span class="schedule-event">Open spaces</span></li>
+          <li class="schedule-item"><time class="schedule-time">14:40–16:10</time><span class="schedule-event">Workshops (parallel tracks)</span></li>
+          <li class="schedule-item"><time class="schedule-time">16:20–17:00</time><span class="schedule-event">Closing keynote and sponsor remarks</span></li>
+          <li class="schedule-item"><time class="schedule-time">17:00–19:00</time><span class="schedule-event">Happy hour</span></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-card-head">
+          {{ partial "icon.html" (dict "name" "calendar" "size" 22) }}
+          <h3>Day 2 · Wednesday, April 28</h3>
+        </div>
+        <ul class="schedule-list">
+          <li class="schedule-item"><time class="schedule-time">08:00</time><span class="schedule-event">Breakfast</span></li>
+          <li class="schedule-item"><time class="schedule-time">08:30</time><span class="schedule-event">Opening remarks</span></li>
+          <li class="schedule-item"><time class="schedule-time">08:40–09:45</time><span class="schedule-event">Keynote talks and sponsor remarks</span></li>
+          <li class="schedule-item"><time class="schedule-time">09:50–10:20</time><span class="schedule-event">Open spaces</span></li>
+          <li class="schedule-item"><time class="schedule-time">10:20–11:50</time><span class="schedule-event">Workshops (parallel tracks)</span></li>
+          <li class="schedule-item"><time class="schedule-time">11:50</time><span class="schedule-event">Lunch</span></li>
+          <li class="schedule-item"><time class="schedule-time">12:55–13:25</time><span class="schedule-event">Keynote talk</span></li>
+          <li class="schedule-item"><time class="schedule-time">13:25–13:55</time><span class="schedule-event">Open spaces</span></li>
+          <li class="schedule-item"><time class="schedule-time">14:05–15:05</time><span class="schedule-event">Closing keynotes</span></li>
+          <li class="schedule-item"><time class="schedule-time">15:05–15:20</time><span class="schedule-event">Closing, raffle, prizes</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <span class="section-eyebrow">Format</span>
+    <h2>Open spaces</h2>
+    <p>If you've never been to a DevOpsDays, open spaces are the thing to try. Attendees propose topics in the morning, vote with their feet, and discussions run in parallel through the day. It's where most of the real conversation happens.</p>
+  </div>
+</section>
+
+{{ end }}

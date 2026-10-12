@@ -1,0 +1,167 @@
+# DevOpsDays Raleigh 2027 sponsors.
+# Data mirrors the official 2027 prospectus (devopsdays-raleigh-2027-sponsorship-packet-and-agreement.pdf).
+# Add confirmed 2027 sponsors as they sign.
+
+sponsors: []
+
+# Expected attendance per the 2027 prospectus.
+expectedAttendance: "250–350"
+
+# Sponsor packages, in display order (premium first).
+tiers:
+  - id: diamond
+    label: Diamond
+    order: 1
+    price: "$12,500"
+    icon: diamond
+    headline: Maximum visibility before, during, and after the event.
+    perks:
+      - "10 tickets to the event"
+      - "Sponsor table and exhibit space"
+      - "Bag insert included"
+      - "Logo on website, signage, social posts, and email communications"
+      - "Passport participation program"
+      - "3-minute pitch to all attendees"
+      - "Happy Hour banner recognition"
+      - "Logo on lanyards and bags"
+  - id: platinum
+    label: Platinum
+    order: 2
+    price: "$7,500"
+    icon: award
+    headline: Highly visible leadership position with dedicated audience time.
+    perks:
+      - "7 tickets to the event"
+      - "Sponsor table and exhibit space"
+      - "Bag insert included"
+      - "Logo on website, signage, social posts, and email communications"
+      - "Passport participation program"
+      - "3-minute pitch to all attendees"
+  - id: gold
+    label: Gold
+    order: 3
+    price: "$5,000"
+    icon: star
+    headline: Active presence with exhibit space and attendee engagement.
+    perks:
+      - "5 tickets to the event"
+      - "Sponsor table and exhibit space"
+      - "Bag insert included"
+      - "Logo on website, signage, social posts, and email communications"
+      - "Passport participation program"
+  - id: silver
+    label: Silver
+    order: 4
+    price: "$2,000"
+    icon: sparkle
+    headline: Brand exposure and community networking entry point.
+    perks:
+      - "2 tickets to the event"
+      - "Bag insert included"
+      - "Logo on website and event signage"
+      - "Social media mentions"
+  - id: media
+    label: Media
+    order: 5
+    price: "$500"
+    icon: message
+    headline: For podcasts, blogs, news outlets, and other DevOps media.
+    perks:
+      - "1 ticket to the event"
+      - "15% discount code for 10 tickets to share with your audience"
+      - "Logo on shared slide rotating during breaks"
+      - "Logo on event website as Media Sponsor"
+    requires: Share info about DevOpsDays Raleigh with your audience.
+  - id: community
+    label: Community
+    order: 6
+    price: Free
+    icon: heart
+    headline: For local meetups, co-working spaces, and non-commercial communities.
+    perks:
+      - "15% discount code for 20 tickets to share with your audience"
+      - "Logo on shared slide rotating during breaks"
+      - "Logo on event website as Community Sponsor"
+    requires: Share info about DevOpsDays Raleigh with your members.
+
+# A la carte options. Available without buying a package.
+alacarte:
+  - name: Breakfast Sponsor
+    price: "$5,000"
+    limit: 2
+    icon: coffee
+    perks:
+      - Logo in printed program
+      - Signage on breakfast tables
+      - Logo on event break slides
+      - Social media mentions before and during event
+  - name: Refreshment & Snack Sponsor
+    price: "$5,000"
+    limit: 2
+    icon: sparkle
+    perks:
+      - Logo in printed program
+      - Signage on refreshment tables
+      - Logo on event break slides
+      - Social media mentions
+  - name: Lunch Sponsor
+    price: "$5,000"
+    limit: 2
+    icon: layers
+    perks:
+      - Table in lunch room during lunch hour
+      - Logo in printed program
+      - Signage on buffet serving tables
+      - Social media mentions
+  - name: Happy Hour Sponsor
+    price: TBD
+    limit: 1
+    icon: music
+    perks:
+      - Named sponsor of Day 1 closing happy hour
+      - Chance to speak to all attendees
+      - "Past cost range: $7,500–$10,000 at McKimmon Center"
+      - Offsite options available
+
+# "I Support DevOpsDays" tiers for individual contributors and small-business patrons.
+supportTiers:
+  - label: Small
+    price: "$225"
+  - label: Medium
+    price: "$529"
+  - label: Large
+    price: "$1,089"
+
+# Companies that have attended past Raleigh events (from the 2027 prospectus).
+attendingCompanies:
+  - Apptio
+  - Avanade
+  - AWS
+  - Bandwidth
+  - Cisco
+  - Citrix
+  - Deutsche Bank
+  - Epic Games
+  - Fidelity
+  - GitLab
+  - IBM
+  - Lenovo
+  - Microsoft
+  - NC State University
+  - Red Hat
+  - SAS
+  - Toshiba
+  - Truist
+  - Verizon
+
+# Past sponsors by year for social proof.
+past:
+  - year: 2026
+    highlights:
+      - Bitrise
+      - CloudBees
+      - Cribl
+      - EdgeDelta
+      - Harness
+      - MariaDB
+      - AWS

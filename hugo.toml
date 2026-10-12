@@ -1,0 +1,53 @@
+baseURL = "https://devopsdaysrdu.com/"
+languageCode = "en-us"
+title = "DevOpsDays Raleigh 2027"
+
+enableRobotsTXT = true
+enableGitInfo = false
+
+# Marketing site. No tags/categories, no RSS. Keeps the output tree clean.
+disableKinds = ["taxonomy", "term", "rss"]
+
+[minify]
+  minifyOutput = true
+
+[params]
+  description = "A community conference on DevOps, cloud, and technical culture. April 27–28, 2027 at McKimmon Center, Raleigh, NC."
+  year = 2027
+  startDate = "2027-04-27"
+  endDate = "2027-04-28"
+  startDateDisplay = "April 27, 2027"
+  endDateDisplay = "April 28, 2027"
+  dateRangeDisplay = "April 27–28, 2027"
+
+  # Global canonical event page on devopsdays.org (source of truth for structured data).
+  upstreamEventURL = "https://www.devopsdays.org/events/2027-raleigh/"
+
+  # External links (own them; change rarely).
+  registrationURL = "https://tickets.devopsdays.org/devopsdays-raleigh/2027/"
+  proposeURL = "https://www.devopsdays.org/events/2027-raleigh/propose/"
+  sponsorProspectusURL = "https://assets.devopsdays.org/events/2027/raleigh/devopsdays-raleigh-2027-sponsorship-packet-and-agreement.pdf"
+  codeOfConductURL = "https://www.devopsdays.org/events/2027-raleigh/conduct/"
+  contactEmail = "raleigh@devopsdays.org"
+
+  # CFP window.
+  cfpOpen = true
+  cfpOpenDate = "2026-09-01"
+  cfpCloseDate = "2027-01-01"
+
+  # Social.
+  twitter = "devopsdaysrdu"
+  linkedin = "https://www.linkedin.com/company/devopsdays-raleigh"
+  youtube = "https://www.youtube.com/@devopsdaysraleigh7250"
+
+  # Venue.
+  venueName = "McKimmon Conference & Training Center"
+  venueAddress = "1101 Gorman Street, Raleigh, NC 27606"
+  venueCity = "Raleigh"
+  venueRegion = "NC"
+  venuePostalCode = "27606"
+  venueCountry = "US"
+  venueURL = "https://lifelonglearning.ncsu.edu/mckimmon-conference-and-training-center/"
+
+  # Social share image (1200x630 preferred). Falls back to skyline for now.
+  ogImage = "/images/skyline.jpg"
