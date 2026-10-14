@@ -1,0 +1,188 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+{{- $data := (index hugo.Data "sponsors") -}}
+
+<section class="page-head">
+  <div class="container">
+    <span class="section-eyebrow">Sponsors</span>
+    <h1>{{ .Title }}</h1>
+    <p class="page-lede">{{ .Params.description }}</p>
+    <div class="hero-ctas" style="margin-top: 1.5rem;">
+      <a href="{{ $p.sponsorProspectusURL }}" class="btn btn-primary" rel="noopener">
+        {{ partial "icon.html" (dict "name" "download" "size" 18) }}
+        Sponsorship prospectus
+      </a>
+      <a href="mailto:{{ $p.contactEmail }}?subject=DevOpsDays%20Raleigh%202027%20sponsorship" class="btn btn-ghost">
+        {{ partial "icon.html" (dict "name" "mail" "size" 18) }}
+        Email us
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">By the numbers</span>
+    <h2>Event at a glance</h2>
+    <div class="stats-row">
+      <div class="stat-card">
+        {{ partial "icon.html" (dict "name" "calendar" "size" 24) }}
+        <span class="stat-value">{{ $p.dateRangeDisplay }}</span>
+        <div class="stat-label">Two days of programming</div>
+      </div>
+      <div class="stat-card">
+        {{ partial "icon.html" (dict "name" "users" "size" 24) }}
+        <span class="stat-value">{{ $data.expectedAttendance }}</span>
+        <div class="stat-label">Expected DevOps practitioners</div>
+      </div>
+      <div class="stat-card">
+        {{ partial "icon.html" (dict "name" "pin" "size" 24) }}
+        <span class="stat-value">Raleigh, NC</span>
+        <div class="stat-label">McKimmon Center, 13 mi from RDU airport</div>
+      </div>
+      <div class="stat-card">
+        {{ partial "icon.html" (dict "name" "mic" "size" 24) }}
+        <span class="stat-value">Keynotes, ignites, open spaces</span>
+        <div class="stat-label">Single-track talks and workshops</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container prose">
+    <span class="section-eyebrow">Why sponsor</span>
+    <h2>Why sponsor DevOpsDays Raleigh</h2>
+    <p>Raleigh continues to be a top-performing and fast-growing location in the tech community. With many companies in the technology industry headquartered or planning to move operations here, it's a beacon for DevOps. Sponsoring is your company's chance to meet these people, gain their attention, and interact with people who are or will become leaders in the DevOps community.</p>
+    <p>The McKimmon Center is 13 miles from RDU International Airport and Research Triangle Park, the largest research park in the country. It is also four miles from downtown Raleigh, 20 miles from downtown Durham, and 26 miles from Chapel Hill.</p>
+    <p><strong>Who attends.</strong> Hands-on practitioners (DevOps engineers, SREs, platform teams, software and cloud architects, security and QA engineers) plus the managers, directors, and executives who approve purchases.</p>
+    <p><strong>Returning sponsors keep coming back.</strong> We prioritize giving sponsors a strong experience over squeezing every table.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Audience</span>
+    <h2>Companies that have attended past Raleigh events</h2>
+    <p class="section-lede">A representative sample from past attendee registrations. Sponsoring puts you in the room with their teams.</p>
+    <ul class="companies-grid">
+      {{ range $data.attendingCompanies }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <span class="section-eyebrow">Packages</span>
+    <h2>Sponsorship tiers</h2>
+    <p class="section-lede">Six packages, from premier Diamond down to free Community. Full details and agreement form in the <a href="{{ $p.sponsorProspectusURL }}" rel="noopener">prospectus</a>.</p>
+    <div class="tier-grid">
+      {{ range sort $data.tiers "order" }}
+      <div class="tier-card{{ if eq .id "platinum" }} tier-featured{{ end }}">
+        {{ if eq .id "platinum" }}<span class="tier-featured-badge">Most popular</span>{{ end }}
+        <div class="tier-icon">{{ partial "icon.html" (dict "name" .icon "size" 24) }}</div>
+        <div class="tier-head">
+          <h3>{{ .label }}</h3>
+          <span class="tier-price">{{ .price }}</span>
+        </div>
+        <p class="tier-headline">{{ .headline }}</p>
+        <ul class="tier-perks">
+          {{ range .perks }}
+          <li>{{ partial "icon.html" (dict "name" "check" "size" 14) }}<span>{{ . }}</span></li>
+          {{ end }}
+        </ul>
+        {{ with .requires }}<p class="tier-footnote">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">A la carte</span>
+    <h2>Other sponsor opportunities</h2>
+    <p class="section-lede">Available without purchasing a package. First come, first served.</p>
+    <div class="alacarte-grid">
+      {{ range $data.alacarte }}
+      <div class="alacarte-card">
+        <div class="alacarte-head">
+          {{ partial "icon.html" (dict "name" .icon "size" 20) }}
+          <h3>{{ .name }}</h3>
+        </div>
+        <div class="alacarte-meta">
+          <span class="alacarte-price">{{ .price }}</span>
+          <span class="alacarte-limit">Limit {{ .limit }}</span>
+        </div>
+        <ul class="alacarte-perks">
+          {{ range .perks }}
+          <li>{{ . }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </div>
+
+    <h3 style="margin-top: 2.5rem;">I Support DevOpsDays</h3>
+    <p class="section-lede" style="margin-bottom: 0.75rem;">Individual-contributor and small-business tiers for folks who want to help underwrite the event without a full sponsorship package.</p>
+    <div class="support-strip">
+      {{ range $data.supportTiers }}
+      <span class="support-chip"><strong>{{ .label }}</strong><span class="support-price">{{ .price }}</span></span>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ if $data.sponsors }}
+<section class="section section-alt">
+  <div class="container">
+    <span class="section-eyebrow">Confirmed</span>
+    <h2>2027 sponsors</h2>
+    <p class="section-lede">Thanks to the organizations making DevOpsDays Raleigh 2027 possible.</p>
+    {{ range $data.tiers | sort "order" }}
+    {{ $tierId := .id }}
+    {{ $tierSponsors := where $data.sponsors "tier" $tierId }}
+    {{ if $tierSponsors }}
+    <h3 class="tier-section-head">{{ .label }}</h3>
+    <div class="sponsor-grid">
+      {{ range $tierSponsors }}
+      <a class="sponsor-card" href="{{ .url }}" rel="noopener">
+        {{ with .logo }}<img src="/images/sponsors/{{ . }}" alt="{{ $.name }}" loading="lazy">{{ else }}<strong>{{ .name }}</strong>{{ end }}
+      </a>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ if $data.past }}
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">History</span>
+    <h2>Past sponsors</h2>
+    <p class="section-lede">A selection of organizations that have supported DevOpsDays Raleigh in recent years.</p>
+    {{ range $data.past }}
+    <h3 class="tier-section-head">{{ .year }}</h3>
+    <p class="past-sponsors">
+      {{ range $i, $name := .highlights }}{{ if $i }} · {{ end }}{{ $name }}{{ end }}
+    </p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<section class="section section-alt">
+  <div class="container prose">
+    <span class="section-eyebrow">Fine print</span>
+    <h2>Agreement and refunds</h2>
+    <p>Sponsorship agreement and invoicing are handled by the global DevOpsDays non-profit. Signed agreement form is in the prospectus PDF.</p>
+    <p><strong>Cancellation policy.</strong> Exhibitors are liable for 100% if cancelling less than 60 days before the event, 50% if 61 to 120 days, 20% if 121 or more days.</p>
+    <p>Questions: <a href="mailto:{{ $p.contactEmail }}">{{ $p.contactEmail }}</a>.</p>
+  </div>
+</section>
+
+{{ end }}

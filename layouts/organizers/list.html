@@ -1,0 +1,35 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+
+<section class="page-head">
+  <div class="container">
+    <h1>{{ .Title }}</h1>
+    <p class="page-lede">{{ .Params.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <ul class="team-grid team-grid-portraits">
+      {{ range (index hugo.Data "organizers").organizers }}
+      <li class="team-card">
+        {{ with .image }}
+        <img class="team-avatar" src="/images/organizers/{{ . }}" alt="" width="120" height="120" loading="lazy">
+        {{ end }}
+        <strong>{{ .name }}{{ with .role }} <span class="team-role">· {{ . }}</span>{{ end }}</strong>
+        <div class="team-links">
+          {{ with .linkedin }}<a href="{{ . }}" rel="noopener">LinkedIn</a>{{ end }}
+          {{ with .twitter }}<a href="https://twitter.com/{{ . }}" rel="noopener">Twitter</a>{{ end }}
+          {{ with .github }}<a href="https://github.com/{{ . }}" rel="noopener">GitHub</a>{{ end }}
+          {{ with .website }}<a href="{{ . }}" rel="noopener">Site</a>{{ end }}
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+    <p class="muted" style="margin-top: 2rem;">
+      Want to help organize DevOpsDays Raleigh? Email <a href="mailto:{{ $p.contactEmail }}">{{ $p.contactEmail }}</a>.
+    </p>
+  </div>
+</section>
+
+{{ end }}

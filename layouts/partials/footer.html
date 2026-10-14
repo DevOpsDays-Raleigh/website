@@ -1,0 +1,23 @@
+{{- $p := site.Params -}}
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>DevOpsDays Raleigh {{ $p.year }}</strong>
+      <p>{{ $p.dateRangeDisplay }} · {{ $p.venueName }}</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ $p.registrationURL }}" rel="noopener">Register</a>
+      <a href="{{ $p.proposeURL }}" rel="noopener">Propose a talk</a>
+      <a href="{{ $p.sponsorProspectusURL }}" rel="noopener">Sponsor us</a>
+      <a href="{{ $p.codeOfConductURL }}" rel="noopener">Code of conduct</a>
+      <a href="{{ $p.upstreamEventURL }}" rel="noopener">devopsdays.org event page</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://twitter.com/{{ $p.twitter }}" rel="noopener" aria-label="Twitter">Twitter</a>
+      <a href="{{ $p.linkedin }}" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
+      <a href="{{ $p.youtube }}" rel="noopener" aria-label="YouTube">YouTube</a>
+      <a href="mailto:{{ $p.contactEmail }}" aria-label="Email">{{ $p.contactEmail }}</a>
+    </div>
+    <p class="footer-fine">© 2026–{{ $p.year }} devopsdays Raleigh organizers. Part of the global <a href="https://www.devopsdays.org/" rel="noopener">devopsdays</a> community.</p>
+  </div>
+</footer>

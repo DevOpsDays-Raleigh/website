@@ -1,0 +1,108 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+{{- $organizers := (index hugo.Data "organizers").organizers -}}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-eyebrow">A community conference</p>
+    <h1 class="hero-title">DevOpsDays Raleigh <span>{{ $p.year }}</span></h1>
+    <div class="hero-info-row">
+      <span class="hero-info-item">
+        {{ partial "icon.html" (dict "name" "calendar" "size" 20) }}
+        <strong>{{ $p.dateRangeDisplay }}</strong>
+      </span>
+      <span class="hero-info-item">
+        {{ partial "icon.html" (dict "name" "pin" "size" 20) }}
+        <span>{{ $p.venueName }}, Raleigh&nbsp;NC</span>
+      </span>
+    </div>
+    <p class="hero-lede">Two days of talks, open spaces, and workshops on DevOps, cloud, and technical culture. Hosted at McKimmon Center in Raleigh, NC.</p>
+    <div class="hero-ctas">
+      <a href="{{ $p.registrationURL }}" class="btn btn-primary" rel="noopener">
+        Register
+        {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}
+      </a>
+      {{ if $p.cfpOpen }}
+      <a href="{{ $p.proposeURL }}" class="btn btn-outline" rel="noopener">
+        {{ partial "icon.html" (dict "name" "mic" "size" 18) }}
+        Propose a talk
+        <span class="badge-cfp">CFP open</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+  {{ partial "skyline.html" . }}
+</section>
+
+<section id="about" class="section">
+  <div class="container prose">
+    <span class="section-eyebrow">About</span>
+    <h2>What this event is</h2>
+    <p>DevOpsDays is a worldwide community conference series covering software development, IT infrastructure operations, and the intersection between them. DevOpsDays Raleigh is run by local volunteers and has been part of the Triangle tech calendar for several years.</p>
+    <p>The format mixes curated talks and ignites with open spaces and workshops, so the schedule is shaped by what the room wants to talk about on the day. Expect practitioners sharing real stories from running production systems, not vendor pitches.</p>
+    <p>Everything structured (schedule, full speaker list, complete sponsor directory) lives on the <a href="{{ $p.upstreamEventURL }}" rel="noopener">global DevOpsDays.org event page</a>. This site is the Raleigh front door.</p>
+  </div>
+</section>
+
+<section id="quick-links" class="section section-alt">
+  <div class="container">
+    <span class="section-eyebrow">Explore</span>
+    <h2>What you can do here</h2>
+    <div class="link-grid">
+      <a class="link-card" href="/schedule/">
+        <div class="link-card-head">
+          {{ partial "icon.html" (dict "name" "clock" "size" 22) }}
+          <h3>Schedule</h3>
+        </div>
+        <p>Two days of talks, open spaces, workshops, and happy hour. Final agenda publishes after CFP closes.</p>
+        <span class="link-arrow">View schedule {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+      <a class="link-card" href="/speakers/">
+        <div class="link-card-head">
+          {{ partial "icon.html" (dict "name" "mic" "size" 22) }}
+          <h3>Speakers</h3>
+        </div>
+        <p>CFP open until <strong>January 1, 2027</strong>. Lineup announced in late January.</p>
+        <span class="link-arrow">Speaker lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+      <a class="link-card" href="/sponsors/">
+        <div class="link-card-head">
+          {{ partial "icon.html" (dict "name" "heart" "size" 22) }}
+          <h3>Sponsors</h3>
+        </div>
+        <p>Reach the Triangle's DevOps practitioners. Tiers from Community through Platinum.</p>
+        <span class="link-arrow">Become a sponsor {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+      <a class="link-card" href="/organizers/">
+        <div class="link-card-head">
+          {{ partial "icon.html" (dict "name" "users" "size" 22) }}
+          <h3>Organizers</h3>
+        </div>
+        <p>{{ len $organizers }} volunteers from the Triangle tech community make the event happen.</p>
+        <span class="link-arrow">Meet the team {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="venue" class="section">
+  <div class="container two-col">
+    <div class="prose">
+      <span class="section-eyebrow">Venue</span>
+      <h2>McKimmon Center</h2>
+      <p><strong>{{ $p.venueName }}</strong><br>
+         {{ $p.venueAddress }}</p>
+      <p>On-campus at NC State, with full-service meeting space, free parking, and easy access from I-440. Twenty minutes from RDU airport.</p>
+      <p>
+        <a href="{{ $p.venueURL }}" rel="noopener">McKimmon Center details</a>
+        <span class="dot">·</span>
+        <a href="https://www.google.com/maps/search/?api=1&query={{ $p.venueAddress | urlquery }}" rel="noopener">Open in Google Maps</a>
+      </p>
+    </div>
+    <div class="venue-image">
+      <img src="/images/skyline.jpg" alt="Raleigh skyline at sunset" loading="lazy">
+    </div>
+  </div>
+</section>
+
+{{ end }}

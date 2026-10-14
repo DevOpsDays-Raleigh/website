@@ -1,0 +1,26 @@
+{{- $title := printf "%s" site.Title -}}
+{{- if not .IsHome -}}{{- $title = printf "%s · %s" .Title site.Title -}}{{- end -}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ site.Params.description }}">
+<title>{{ $title }}</title>
+
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" type="image/png" href="/images/logo-square.png">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ site.Params.description }}">
+<meta property="og:image" content="{{ printf "%s%s" site.BaseURL site.Params.ogImage | replaceRE `([^:])/{2,}` `${1}/` }}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@{{ site.Params.twitter }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ site.Params.description }}">
+<meta name="twitter:image" content="{{ printf "%s%s" site.BaseURL site.Params.ogImage | replaceRE `([^:])/{2,}` `${1}/` }}">
+
+{{- $css := resources.Get "css/site.css" | fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+{{ if .IsHome }}{{ partial "schema-event.html" . }}{{ end }}

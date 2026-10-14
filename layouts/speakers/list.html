@@ -1,0 +1,104 @@
+{{ define "main" }}
+{{- $p := site.Params -}}
+
+<section class="page-head">
+  <div class="container">
+    <span class="section-eyebrow">Speakers</span>
+    <h1>{{ .Title }}</h1>
+    <p class="page-lede">{{ .Params.description }}</p>
+    {{ if $p.cfpOpen }}
+    <div class="hero-ctas" style="margin-top: 1.5rem;">
+      <a href="{{ $p.proposeURL }}" class="btn btn-primary" rel="noopener">
+        {{ partial "icon.html" (dict "name" "mic" "size" 18) }}
+        Submit a proposal
+      </a>
+      <span class="badge-cfp" style="align-self:center;">CFP open until Jan 1, 2027</span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    <span class="section-eyebrow">The lineup</span>
+    <h2>Speaker lineup</h2>
+    <p>Talks are selected from the open CFP by a community program committee. The 2027 lineup publishes here after review wraps in late January 2027.</p>
+    <p>Full speaker bios, headshots, and talk abstracts live on <a href="{{ $p.upstreamEventURL }}speakers/" rel="noopener">devopsdays.org/events/2027-raleigh/speakers</a>.</p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <span class="section-eyebrow">CFP</span>
+    <h2>Call for Proposals</h2>
+    <p class="section-lede">We're an open community conference. Submit a 30-minute talk or a 5-minute ignite. First-time speakers are strongly encouraged.</p>
+
+    <h3 style="margin-top: 2rem;">Topics we love</h3>
+    <div class="topic-grid">
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "layers" "size" 20) }}
+        <span>Platform engineering and internal developer platforms</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "clock" "size" 20) }}
+        <span>Reliability, incident response, and on-call culture</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "sparkle" "size" 20) }}
+        <span>DevOps for AI/ML workloads</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "heart" "size" 20) }}
+        <span>Open source operations and sustainability</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "message" "size" 20) }}
+        <span>Developer experience and toolchain modernization</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "award" "size" 20) }}
+        <span>Security that developers can actually adopt</span>
+      </div>
+      <div class="topic-card">
+        {{ partial "icon.html" (dict "name" "users" "size" 20) }}
+        <span>Technical leadership and growing engineering orgs</span>
+      </div>
+    </div>
+
+    {{ if $p.cfpOpen }}
+    <p style="margin-top: 2rem;">
+      <a href="{{ $p.proposeURL }}" class="btn btn-primary" rel="noopener">
+        Submit a proposal
+        {{ partial "icon.html" (dict "name" "arrow-right" "size" 16) }}
+      </a>
+    </p>
+    {{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Archive</span>
+    <h2>Past speakers</h2>
+    <p class="section-lede">Each year's full lineup lives on the global DevOpsDays.org event page.</p>
+    <div class="past-events-grid">
+      <a class="past-event-card" href="https://www.devopsdays.org/events/2026-raleigh/speakers/" rel="noopener">
+        <span class="past-event-year">2026</span>
+        <p class="past-event-label">Raleigh speakers</p>
+        <span class="past-event-arrow">View lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+      <a class="past-event-card" href="https://www.devopsdays.org/events/2024-raleigh/speakers/" rel="noopener">
+        <span class="past-event-year">2024</span>
+        <p class="past-event-label">Raleigh speakers</p>
+        <span class="past-event-arrow">View lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+      <a class="past-event-card" href="https://www.devopsdays.org/events/2023-raleigh/speakers/" rel="noopener">
+        <span class="past-event-year">2023</span>
+        <p class="past-event-label">Raleigh speakers</p>
+        <span class="past-event-arrow">View lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{ end }}
