@@ -149,7 +149,7 @@
     <div class="sponsor-grid">
       {{ range $tierSponsors }}
       <a class="sponsor-card" href="{{ .url }}" rel="noopener">
-        {{ with .logo }}<img src="/images/sponsors/{{ . }}" alt="{{ $.name }}" loading="lazy">{{ else }}<strong>{{ .name }}</strong>{{ end }}
+        {{ with .logo }}<img src="{{ printf "images/sponsors/%s" . | relURL }}" alt="{{ $.name }}" loading="lazy">{{ else }}<strong>{{ .name }}</strong>{{ end }}
       </a>
       {{ end }}
     </div>

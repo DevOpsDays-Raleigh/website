@@ -49,7 +49,7 @@
     <span class="section-eyebrow">Explore</span>
     <h2>What you can do here</h2>
     <div class="link-grid">
-      <a class="link-card" href="/schedule/">
+      <a class="link-card" href="{{ "schedule/" | relURL }}">
         <div class="link-card-head">
           {{ partial "icon.html" (dict "name" "clock" "size" 22) }}
           <h3>Schedule</h3>
@@ -57,7 +57,7 @@
         <p>Two days of talks, open spaces, workshops, and happy hour. Final agenda publishes after CFP closes.</p>
         <span class="link-arrow">View schedule {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
-      <a class="link-card" href="/speakers/">
+      <a class="link-card" href="{{ "speakers/" | relURL }}">
         <div class="link-card-head">
           {{ partial "icon.html" (dict "name" "mic" "size" 22) }}
           <h3>Speakers</h3>
@@ -65,7 +65,7 @@
         <p>CFP open until <strong>January 1, 2027</strong>. Lineup announced in late January.</p>
         <span class="link-arrow">Speaker lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
-      <a class="link-card" href="/sponsors/">
+      <a class="link-card" href="{{ "sponsors/" | relURL }}">
         <div class="link-card-head">
           {{ partial "icon.html" (dict "name" "heart" "size" 22) }}
           <h3>Sponsors</h3>
@@ -73,7 +73,7 @@
         <p>Reach the Triangle's DevOps practitioners. Tiers from Community through Platinum.</p>
         <span class="link-arrow">Become a sponsor {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
-      <a class="link-card" href="/organizers/">
+      <a class="link-card" href="{{ "organizers/" | relURL }}">
         <div class="link-card-head">
           {{ partial "icon.html" (dict "name" "users" "size" 22) }}
           <h3>Organizers</h3>
@@ -100,7 +100,7 @@
       </p>
     </div>
     <div class="venue-image">
-      <img src="/images/skyline.jpg" alt="Raleigh skyline at sunset" loading="lazy">
+      <img src="{{ "images/skyline.jpg" | relURL }}" alt="Raleigh skyline at sunset" loading="lazy">
     </div>
   </div>
 </section>
