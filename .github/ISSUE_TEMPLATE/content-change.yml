@@ -1,0 +1,18 @@
+name: Content change
+description: Request a change to site content (dates, sponsors, organizers, wording).
+labels: [content]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: Which page, and what it should say instead.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to where the correct information is stated (prospectus, devopsdays.org page, email).
+    validations:
+      required: false

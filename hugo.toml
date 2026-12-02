@@ -1,5 +1,5 @@
 baseURL = "https://devopsdaysrdu.com/"
-languageCode = "en-us"
+locale = "en-us"
 title = "DevOpsDays Raleigh 2027"
 
 enableRobotsTXT = true

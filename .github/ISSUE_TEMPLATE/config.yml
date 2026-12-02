@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question for the organizers
+    url: mailto:raleigh@devopsdays.org
+    about: For sponsorship, speaking, or event questions, email the team.
