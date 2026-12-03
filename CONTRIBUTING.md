@@ -58,8 +58,6 @@ docker run --rm -it -v $(pwd):/src -p 1313:1313 cibuilds/hugo:0.152.2 \
   hugo server --bind 0.0.0.0 --baseURL http://localhost:1313 --appendPort=false
 ```
 
-Pins the same Hugo version Cloudflare Pages uses by default.
-
 ## Content model
 
 Edit in the right place. One source of truth per fact.
@@ -184,7 +182,7 @@ Click every page. Confirm the hero, nav, footer, and page headers all show the n
 
 ### 7. Open the PR
 
-Push the branch, let the Cloudflare Pages preview build, click through every page, request review.
+Push the branch, open a PR, click through every page locally with `hugo server`, request review.
 
 ## Branch and PR workflow
 
@@ -209,9 +207,9 @@ gh pr create --fill
 - `fix/<thing>` for bug fixes.
 - `feature/<thing>` for new sections or templates.
 
-### Preview URLs
+### Previewing
 
-Cloudflare Pages auto-generates a preview URL on every PR, usually within 60 seconds. Click it to see your change rendered. If a reviewer asks for a change, push another commit to the same branch and the preview URL updates in place.
+PRs have no automatic preview URL. Review locally with `hugo server` and include screenshots in the PR description for visual changes.
 
 ### Approval
 
@@ -247,11 +245,11 @@ One approval required to merge. Squash merge preferred to keep `main` history li
 
 ## Deploy
 
-Push to `main` triggers Cloudflare Pages. Build command `hugo --minify`, output `public/`. Deploy takes about 60 to 90 seconds.
+Push to `main` runs `.github/workflows/pages.yml`, which builds with `hugo --minify` and deploys to GitHub Pages. Deploy takes about 1 to 2 minutes.
 
 ## Credentials and account access
 
-Shared accounts (GitHub org, Cloudflare, domain registrar, Google Group) live in the team Bitwarden vault.
+Shared accounts (GitHub org, domain registrar, Google Group) live in the team Bitwarden vault.
 
 To get access, ask an existing organizer in the DevOpsDays Slack `#raleigh` channel. They'll invite you to the shared Bitwarden collection with your own Bitwarden account.
 
@@ -262,7 +260,7 @@ Nothing shared via DM, email, or Slack message.
 Organizer rotation happens every one to two years. The incoming lead needs:
 
 - Owner access to the `DevOpsDays-Raleigh` GitHub org
-- Administrator access to the Cloudflare account
+- Access to the domain registrar and DNS account
 - Owner access to the shared Bitwarden collection
 - Transfer of the `raleigh@devopsdays.org` Google Group ownership
 

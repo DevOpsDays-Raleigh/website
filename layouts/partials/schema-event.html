@@ -9,7 +9,7 @@
   "endDate": "{{ $p.endDate }}",
   "eventStatus": "https://schema.org/EventScheduled",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-  "image": "{{ printf "%s%s" site.BaseURL $p.ogImage | replaceRE `([^:])/{2,}` `${1}/` }}",
+  "image": "{{ strings.TrimPrefix "/" $p.ogImage | absURL }}",
   "url": {{ site.BaseURL }},
   "location": {
     "@type": "Place",

@@ -14,7 +14,7 @@
       {{ range (index hugo.Data "organizers").organizers }}
       <li class="team-card">
         {{ with .image }}
-        <img class="team-avatar" src="/images/organizers/{{ . }}" alt="" width="120" height="120" loading="lazy">
+        <img class="team-avatar" src="{{ printf "images/organizers/%s" . | relURL }}" alt="" width="120" height="120" loading="lazy">
         {{ end }}
         <strong>{{ .name }}{{ with .role }} <span class="team-role">· {{ . }}</span>{{ end }}</strong>
         <div class="team-links">

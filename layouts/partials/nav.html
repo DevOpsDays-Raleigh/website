@@ -1,14 +1,14 @@
 <nav class="nav">
   <div class="container nav-inner">
-    <a href="/" class="nav-brand">
-      <img src="/images/logo-square.png" alt="" width="36" height="36">
+    <a href="{{ site.Home.RelPermalink }}" class="nav-brand">
+      <img src="{{ "images/logo-square.png" | relURL }}" alt="" width="36" height="36">
       <span>DevOpsDays <strong>Raleigh</strong></span>
     </a>
     <div class="nav-links">
-      <a href="/schedule/">Schedule</a>
-      <a href="/speakers/">Speakers</a>
-      <a href="/sponsors/">Sponsors</a>
-      <a href="/organizers/">Organizers</a>
+      <a href="{{ "schedule/" | relURL }}">Schedule</a>
+      <a href="{{ "speakers/" | relURL }}">Speakers</a>
+      <a href="{{ "sponsors/" | relURL }}">Sponsors</a>
+      <a href="{{ "organizers/" | relURL }}">Organizers</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
         <span class="theme-icon theme-icon-sun">{{ partial "icon.html" (dict "name" "sun" "size" 18) }}</span>
         <span class="theme-icon theme-icon-moon">{{ partial "icon.html" (dict "name" "moon" "size" 18) }}</span>

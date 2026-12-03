@@ -28,7 +28,7 @@ Zero JavaScript. Zero npm. Zero build step beyond `hugo`.
 
 ## Deploy
 
-Push to `main` triggers Cloudflare Pages. Build command `hugo --minify`, output `public/`. Preview deploys on every PR.
+Push to `main` deploys to GitHub Pages via `.github/workflows/pages.yml` (`hugo --minify`, output `public/`). PRs do not get automatic previews; run `hugo server` locally to review.
 
 ## Contributing
 
@@ -36,7 +36,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for:
 
 - Prerequisites and install
 - Content model and common edits
-- Branch and PR workflow with Cloudflare Pages previews
+- Branch and PR workflow
 - Rolling the site to a new year
 - Style conventions
 - Credentials and handoff
+
+## License
+
+[MIT](LICENSE)
