@@ -18,7 +18,7 @@ jobs:
     env:
       HUGO_VERSION: 0.165.0
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Install Hugo
         run: |
@@ -36,3 +36,12 @@ jobs:
 
       - name: Build
         run: hugo --minify --panicOnWarning --baseURL "https://example.test/website/"
+
+      - name: Check internal links stay under the base path
+        run: |
+          leaks=$(grep -rhoE '(href|src)=/[a-z][^ >]*' public --include='*.html' | grep -v '=/website/' || true)
+          if [ -n "$leaks" ]; then
+            echo "Root-absolute paths found (use relURL):"
+            echo "$leaks" | sort -u
+            exit 1
+          fi
