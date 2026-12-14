@@ -133,7 +133,11 @@ Update every date, URL, and year value under `[params]`:
   codeOfConductURL = "https://www.devopsdays.org/events/2028-raleigh/conduct/"
   cfpOpen = true          # set false after CFP closes
   cfpOpenDate = "2027-09-DD"
-  cfpCloseDate = "2028-01-DD"
+  cfpCloseDate = "2027-12-DD"
+  cfpCloseDisplay = "December D, 2027"
+  cfpCloseDisplayShort = "Dec D, 2027"
+  speakerSelectionDate = "2028-01-DD"
+  speakerSelectionDisplay = "January D, 2028"
 ```
 
 ### 2. Sponsor data

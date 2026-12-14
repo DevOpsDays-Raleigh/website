@@ -12,7 +12,7 @@
         {{ partial "icon.html" (dict "name" "mic" "size" 18) }}
         Submit a proposal
       </a>
-      <span class="badge-cfp" style="align-self:center;">CFP open until Jan 1, 2027</span>
+      <span class="badge-cfp" style="align-self:center;">CFP open until {{ $p.cfpCloseDisplayShort }}</span>
     </div>
     {{ end }}
   </div>
@@ -22,7 +22,7 @@
   <div class="container prose">
     <span class="section-eyebrow">The lineup</span>
     <h2>Speaker lineup</h2>
-    <p>Talks are selected from the open CFP by a community program committee. The 2027 lineup publishes here after review wraps in late January 2027.</p>
+    <p>Talks are selected from the open CFP. The CFP closes <strong>{{ $p.cfpCloseDisplay }}</strong>, and speakers are selected on or before <strong>{{ $p.speakerSelectionDisplay }}</strong>.</p>
     <p>Full speaker bios, headshots, and talk abstracts live on <a href="{{ $p.upstreamEventURL }}speakers/" rel="noopener">devopsdays.org/events/2027-raleigh/speakers</a>.</p>
   </div>
 </section>

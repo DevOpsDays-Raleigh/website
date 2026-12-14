@@ -54,7 +54,7 @@
           {{ partial "icon.html" (dict "name" "clock" "size" 22) }}
           <h3>Schedule</h3>
         </div>
-        <p>Two days of talks, open spaces, workshops, and happy hour. Final agenda publishes after CFP closes.</p>
+        <p>Two days of talks, open spaces, workshops, and happy hour. Final agenda publishes after speakers are selected.</p>
         <span class="link-arrow">View schedule {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
       <a class="link-card" href="{{ "speakers/" | relURL }}">
@@ -62,7 +62,7 @@
           {{ partial "icon.html" (dict "name" "mic" "size" 22) }}
           <h3>Speakers</h3>
         </div>
-        <p>CFP open until <strong>January 1, 2027</strong>. Lineup announced in late January.</p>
+        <p>CFP open until <strong>{{ $p.cfpCloseDisplay }}</strong>. Speakers selected on or before {{ $p.speakerSelectionDisplay }}.</p>
         <span class="link-arrow">Speaker lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
       <a class="link-card" href="{{ "sponsors/" | relURL }}">
