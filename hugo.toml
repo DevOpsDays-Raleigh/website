@@ -30,10 +30,14 @@ disableKinds = ["taxonomy", "term", "rss"]
   codeOfConductURL = "https://www.devopsdays.org/events/2027-raleigh/conduct/"
   contactEmail = "raleigh@devopsdays.org"
 
-  # CFP window.
+  # CFP window and speaker selection.
   cfpOpen = true
   cfpOpenDate = "2026-09-01"
-  cfpCloseDate = "2027-01-01"
+  cfpCloseDate = "2026-12-22"
+  cfpCloseDisplay = "December 22, 2026"
+  cfpCloseDisplayShort = "Dec 22, 2026"
+  speakerSelectionDate = "2027-01-15"
+  speakerSelectionDisplay = "January 15, 2027"
 
   # Social.
   twitter = "devopsdaysrdu"
