@@ -7,7 +7,7 @@
     </div>
     <div class="footer-links">
       <a href="{{ $p.registrationURL }}" rel="noopener">Register</a>
-      <a href="{{ $p.proposeURL }}" rel="noopener">Propose a talk</a>
+      {{ if $p.cfpOpen }}<a href="{{ $p.proposeURL }}" rel="noopener">Propose a talk</a>{{ end }}
       <a href="{{ $p.sponsorProspectusURL }}" rel="noopener">Sponsor us</a>
       <a href="{{ $p.codeOfConductURL }}" rel="noopener">Code of conduct</a>
       <a href="{{ $p.upstreamEventURL }}" rel="noopener">devopsdays.org event page</a>
