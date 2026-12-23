@@ -62,7 +62,7 @@
           {{ partial "icon.html" (dict "name" "mic" "size" 22) }}
           <h3>Speakers</h3>
         </div>
-        <p>CFP open until <strong>{{ $p.cfpCloseDisplay }}</strong>. Speakers selected on or before {{ $p.speakerSelectionDisplay }}.</p>
+        <p>{{ if $p.cfpOpen }}CFP open until <strong>{{ $p.cfpCloseDisplay }}</strong>.{{ else }}CFP closed <strong>{{ $p.cfpCloseDisplay }}</strong>.{{ end }} Speakers selected on or before {{ $p.speakerSelectionDisplay }}.</p>
         <span class="link-arrow">Speaker lineup {{ partial "icon.html" (dict "name" "arrow-right" "size" 14) }}</span>
       </a>
       <a class="link-card" href="{{ "sponsors/" | relURL }}">

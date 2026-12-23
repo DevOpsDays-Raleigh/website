@@ -14,6 +14,10 @@
       </a>
       <span class="badge-cfp" style="align-self:center;">CFP open until {{ $p.cfpCloseDisplayShort }}</span>
     </div>
+    {{ else }}
+    <div class="hero-ctas" style="margin-top: 1.5rem;">
+      <span class="badge-cfp">CFP closed {{ $p.cfpCloseDisplayShort }}</span>
+    </div>
     {{ end }}
   </div>
 </section>
@@ -22,11 +26,16 @@
   <div class="container prose">
     <span class="section-eyebrow">The lineup</span>
     <h2>Speaker lineup</h2>
+    {{ if $p.cfpOpen }}
     <p>Talks are selected from the open CFP. The CFP closes <strong>{{ $p.cfpCloseDisplay }}</strong>, and speakers are selected on or before <strong>{{ $p.speakerSelectionDisplay }}</strong>.</p>
+    {{ else }}
+    <p>The CFP closed on <strong>{{ $p.cfpCloseDisplay }}</strong>. Speakers are selected on or before <strong>{{ $p.speakerSelectionDisplay }}</strong>.</p>
+    {{ end }}
     <p>Full speaker bios, headshots, and talk abstracts live on <a href="{{ $p.upstreamEventURL }}speakers/" rel="noopener">devopsdays.org/events/2027-raleigh/speakers</a>.</p>
   </div>
 </section>
 
+{{ if $p.cfpOpen }}
 <section class="section section-alt">
   <div class="container">
     <span class="section-eyebrow">CFP</span>
@@ -75,6 +84,7 @@
     {{ end }}
   </div>
 </section>
+{{ end }}
 
 <section class="section">
   <div class="container">
