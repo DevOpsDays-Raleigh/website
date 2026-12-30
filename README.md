@@ -1,6 +1,6 @@
 # DevOpsDays Raleigh website
 
-Hugo static site for [DevOpsDays Raleigh 2027](https://devopsdaysrdu.com). This site is the Raleigh front door. Structured event data (schedule, speakers, sponsors) stays canonical on the global [DevOpsDays.org event page](https://www.devopsdays.org/events/2027-raleigh/).
+Hugo static site for [DevOpsDays Raleigh 2027](https://devopsdaysraleigh.org). This site is the Raleigh front door. Structured event data (schedule, speakers, sponsors) stays canonical on the global [DevOpsDays.org event page](https://www.devopsdays.org/events/2027-raleigh/).
 
 ## Quickstart
 
